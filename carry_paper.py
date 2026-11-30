@@ -1,4 +1,4 @@
-# carry_paper.py - stateless paper ledger (правила зафиксированы 2026-11-19 до первой цифры)
+# carry_paper.py - stateless paper ledger (РїСЂР°РІРёР»Р° Р·Р°С„РёРєСЃРёСЂРѕРІР°РЅС‹ 2026-11-19 РґРѕ РїРµСЂРІРѕР№ С†РёС„СЂС‹)
 import csv, glob, json, os, time
 
 SYMBOLS = ["ARIAUSDTM"]
@@ -66,12 +66,21 @@ def main():
         basis_usd = (b_open - b_now) / 100.0 * PERP_NOTIONAL if (b_open is not None and b_now is not None) else 0.0
         days_used = ((e.get("close_ts") or now) - e["entry_ts"]) / 86400.0
         net = fund_usd + basis_usd - FEE_ROUNDTRIP
+        if e["status"] == "CLOSED":
+            cutoff = e.get("close_tp") or (e.get("close_ts", now) + 86400) * 1000
+            accrual = [t for t in accrual if t <= cutoff]
+            fund_pct = sum(seen[t] for t in accrual)
+            fund_usd = fund_pct * PERP_NOTIONAL
+            bts = [t for t in sorted(basis) if t <= cutoff]
+            b_ref = basis[bts[-1]] if bts else b_now
+            basis_usd = (b_open - b_ref) / 100.0 * PERP_NOTIONAL if b_open is not None else 0.0
+            net = fund_usd + basis_usd - FEE_ROUNDTRIP
         if e["status"] == "OPEN":
             tail = [seen[t] for t in (accrual + [cur])][-2:]
             if days_used >= EXIT_DAYS:
-                e.update(status="CLOSED", close_ts=now, close_reason="time")
+                e.update(status="CLOSED", close_ts=now, close_tp=cur, basis_close=b_now, close_reason="time")
             elif len(tail) == 2 and all(abs(x) < EXIT_FUND_FLOOR for x in tail):
-                e.update(status="CLOSED", close_ts=now, close_reason="funding_dead")
+                e.update(status="CLOSED", close_ts=now, close_tp=cur, basis_close=b_now, close_reason="funding_dead")
         lines.append("%s %s D%d ep%d fund%+.2f$ basis%+.2f$ net%+.2f$" %
                      (sym, e["status"], int(days_used), len(accrual), fund_usd, basis_usd, net))
         rows.append([time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(now)), sym, e["status"],
