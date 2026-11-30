@@ -43,6 +43,17 @@ def spot_pair(sym):
         s = "BTC" + s[3:]
     return s.replace("USDT", "-USDT")
 
+def margin_pairs():
+    ps = set()
+    d = get("https://api.kucoin.com/api/v3/margin/symbols")
+    items = d.get("items") if isinstance(d, dict) else []
+    for x in items or []:
+        sy = x.get("symbol") if isinstance(x, dict) else x
+        if sy:
+            ps.add(str(sy).upper())
+    print("margin pairs=%d" % len(ps))
+    return ps
+
 def main():
     os.makedirs(OUTDIR, exist_ok=True)
     now = int(time.time())
@@ -120,6 +131,7 @@ def main():
                         pass
         except Exception:
             pass
+    MARGIN = margin_pairs()
     alerts = []
     for s, m in series.items():
         tps = sorted(m)[-NEED:]
@@ -142,9 +154,11 @@ def main():
             last = fmap.get(s); sl = spot.get(spot_pair(s))
             ba = 100.0 * (last - sl) / sl if last and sl else None
         carry = "long perp / short spot" if m[tps[-1]] < 0 else "short perp / long spot"
-        alerts.append("%s: funding=%.4f%% x%d ep (%.0fh each), APR~%+.0f%%, spread=%.3f%%, basis=%s, carry: %s" %
+        pair = spot_pair(s)
+        okx = ("borrow " + ("OK" if pair in MARGIN else "NO")) if m[tps[-1]] < 0 else "no-borrow"
+        alerts.append("%s: funding=%.4f%% x%d ep (%.0fh each), APR~%+.0f%%, spread=%.3f%%, basis=%s, carry: %s [%s]" %
                       (s, m[tps[-1]] * 100.0, NEED, hrs, apr, sp if sp is not None else -1,
-                       ("%+.3f%%" % ba) if ba is not None else "?", carry))
+                       ("%+.3f%%" % ba) if ba is not None else "?", carry, okx))
     if alerts:
         with open("alert.txt", "w") as f:
             f.write("CARRY CANDIDATES (KuCoin, liquidity-gated):\n" + "\n".join(alerts))
