@@ -1,2 +1,2 @@
 CARRY PAPER ARIA ($50 spot + $50 short perp, fees $0.40 roundtrip):
-ARIAUSDTM OPEN D0 ep1 fund+0.00$ basis+0.18$ net-0.22$
+ARIAUSDTM OPEN D1 ep2 fund+0.00$ basis-0.05$ net-0.45$
