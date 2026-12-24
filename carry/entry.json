@@ -19,7 +19,11 @@
   "entry_ts": 1798132778,
   "entry_tp": 1798099200000,
   "basis_open": 0.6435643564356517,
-  "status": "OPEN"
+  "status": "CLOSED",
+  "close_ts": 1798138710,
+  "close_tp": 1798128000000,
+  "basis_close": 0.33206831119543234,
+  "close_reason": "funding_dead"
  },
  "VVVUSDTM": {
   "entry_ts": 1798132778,
