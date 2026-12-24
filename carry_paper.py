@@ -1,7 +1,7 @@
 # carry_paper.py - stateless paper ledger (РїСЂР°РІРёР»Р° Р·Р°С„РёРєСЃРёСЂРѕРІР°РЅС‹ 2026-11-19 РґРѕ РїРµСЂРІРѕР№ С†РёС„СЂС‹)
 import csv, glob, json, os, time
 
-SYMBOLS = ["ARIAUSDTM"]
+SYMBOLS = ["ARIAUSDTM", "IRYSUSDTM", "LABUSDTM", "VVVUSDTM", "BLESSUSDTM"]
 PERP_NOTIONAL = 50.0
 FEE_ROUNDTRIP = 0.40
 EXIT_DAYS = 7
