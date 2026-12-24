@@ -8,5 +8,29 @@
   "close_tp": 1796270400000,
   "basis_close": 0.07657312733659552,
   "close_reason": "funding_dead"
+ },
+ "IRYSUSDTM": {
+  "entry_ts": 1798132778,
+  "entry_tp": 1798128000000,
+  "basis_open": 0.340136054421768,
+  "status": "OPEN"
+ },
+ "LABUSDTM": {
+  "entry_ts": 1798132778,
+  "entry_tp": 1798099200000,
+  "basis_open": 0.6435643564356517,
+  "status": "OPEN"
+ },
+ "VVVUSDTM": {
+  "entry_ts": 1798132778,
+  "entry_tp": 1798128000000,
+  "basis_open": 0.92653280104868,
+  "status": "OPEN"
+ },
+ "BLESSUSDTM": {
+  "entry_ts": 1798132778,
+  "entry_tp": 1798128000000,
+  "basis_open": 0.6401766004414903,
+  "status": "OPEN"
  }
 }
