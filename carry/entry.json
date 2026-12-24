@@ -29,7 +29,11 @@
   "entry_ts": 1798132778,
   "entry_tp": 1798128000000,
   "basis_open": 0.92653280104868,
-  "status": "OPEN"
+  "status": "CLOSED",
+  "close_ts": 1798155448,
+  "close_tp": 1798142400000,
+  "basis_close": 0.9792957533625452,
+  "close_reason": "funding_dead"
  },
  "BLESSUSDTM": {
   "entry_ts": 1798132778,
