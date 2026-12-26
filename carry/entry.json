@@ -39,6 +39,10 @@
   "entry_ts": 1798132778,
   "entry_tp": 1798128000000,
   "basis_open": 0.6401766004414903,
-  "status": "OPEN"
+  "status": "CLOSED",
+  "close_ts": 1798297227,
+  "close_tp": 1798286400000,
+  "basis_close": 0.7274590163934415,
+  "close_reason": "funding_dead"
  }
 }

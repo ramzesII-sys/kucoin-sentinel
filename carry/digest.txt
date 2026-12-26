@@ -1,6 +1,6 @@
 CARRY PAPER ARIA ($50 spot + $50 short perp, fees $0.40 roundtrip):
 ARIAUSDTM CLOSED D2 ep4 fund+0.10$ basis+0.07$ net-0.23$
-IRYSUSDTM OPEN D1 ep5 fund+0.00$ basis+0.02$ net-0.38$
+IRYSUSDTM OPEN D1 ep6 fund+0.00$ basis+0.14$ net-0.26$
 LABUSDTM CLOSED D0 ep2 fund+0.01$ basis+0.16$ net-0.24$
 VVVUSDTM CLOSED D0 ep2 fund+0.01$ basis-0.03$ net-0.42$
-BLESSUSDTM OPEN D1 ep5 fund+0.00$ basis+0.10$ net-0.29$
+BLESSUSDTM CLOSED D1 ep6 fund+0.00$ basis-0.04$ net-0.44$
